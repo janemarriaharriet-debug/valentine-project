@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Krishan 💌</title>
+
+<style>
+body {
+  background: linear-gradient(135deg, #ffe0f0, #fff5fb);
+  font-family: 'Georgia', serif;
+  text-align: center;
+  padding-top: 60px;
+  overflow-x: hidden;
+}
+
+/* Floating Hearts */
+.heart {
+  position: fixed;
+  color: #ff3b7a;
+  font-size: 22px;
+  animation: float 6s infinite ease-in-out;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 0; }
+  100% { transform: translateY(-10vh); opacity: 1; }
+}
+
+/* Envelope */
+.envelope {
+  width: 320px;
+  height: 200px;
+  background: #fff;
+  margin: auto;
+  position: relative;
+  border-radius: 12px;
+  border: 3px solid #ff4d88;
+  cursor: pointer;
+  transition: 0.5s;
+  box-shadow: 0 10px 30px rgba(255,0,100,0.25);
+}
+
+.flap {
+  width: 0;
+  height: 0;
+  border-left: 160px solid transparent;
+  border-right: 160px solid transparent;
+  border-bottom: 90px solid #ff6fa8;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: top;
+  transition: 0.6s ease;
+}
+
+.open .flap {
+  transform: rotateX(180deg);
+}
+
+/* Letter */
+.letter {
+  display: none;
+  background: white;
+  max-width: 420px;
+  margin: 30px auto;
+  padding: 30px;
+  border-radius: 18px;
+  border: 2px dashed pink;
+  box-shadow: 0 10px 25px rgba(255,0,120,0.2);
+  animation: fadeIn 1s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1, h2 {
+  color: #ff2f75;
+}
+
+button {
+  background: #ff4d88;
+  color: white;
+  border: none;
+  padding: 12px 26px;
+  border-radius: 25px;
+  margin: 12px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #ff1f66;
+}
+
+.message {
+  margin-top: 20px;
+  font-size: 20px;
+  font-weight: bold;
+  color: #cc0055;
+}
+
+.cupid {
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<script>
+// Floating hearts generator
+for (let i = 0; i < 25; i++) {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDelay = Math.random() * 6 + "s";
+  document.body.appendChild(heart);
+}
+</script>
+
+<div class="envelope" id="env" onclick="openEnvelope()">
+  <div class="flap"></div>
+  <p style="padding-top:110px; font-weight:bold; color:#ff4d88;">💌 Click to open 💌</p>
+</div>
+
+<div class="letter" id="letter">
+  <div class="cupid">💘👼</div>
+
+  <h1>Dear Krishan 💕</h1>
+
+  <p>
+    Even though we’re <b>749 km apart</b> —  
+    from Jane to Manipal —  
+    my heart beats closer to you every single day 💖  
+  </p>
+
+  <p>
+    You’re 19, amazing, and my favorite person in the world.  
+    Distance means nothing when love means everything 💌  
+  </p>
+
+  <p>
+    Love,  
+    <b>Jane</b> 💕  
+  </p>
+
+  <h2>Will you be my Valentine? 💘</h2>
+
+  <button onclick="yesAnswer()">Yes 💖</button>
+  <button id="noBtn" onmouseover="moveNo()">No 💔</button>
+
+  <div class="message" id="response"></div>
+</div>
+
+<script>
+function openEnvelope() {
+  document.getElementById("env").classList.add("open");
+  setTimeout(() => {
+    document.getElementById("letter").style.display = "block";
+  }, 600);
+}
+
+function yesAnswer() {
+  document.getElementById("response").innerHTML =
+    "💞 Your girlfriend/wife is now your Valentine!!! 💞";
+}
+
+function moveNo() {
+  const btn = document.getElementById("noBtn");
+  btn.style.position = "absolute";
+  btn.style.left = Math.random() * 70 + "%";
+  btn.style.top = Math.random() * 70 + "%";
+}
+</script>
+
+</body>
+</html>
